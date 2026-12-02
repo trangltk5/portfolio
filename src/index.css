@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  body {
+    background-color: #fcf8fa;
+    color: #1e1528;
+    transition: background-color 0.35s ease, color 0.35s ease;
+    overflow-x: hidden;
+  }
+
+  html.dark body {
+    background-color: #0e0914;
+    color: #f7eef5;
+  }
+}
+
+/* Soft editorial dot pattern distinct from sharp cyan grid */
+.bg-soft-dots {
+  background-image: radial-gradient(rgba(190, 18, 76, 0.11) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+html.dark .bg-soft-dots {
+  background-image: radial-gradient(rgba(244, 114, 182, 0.12) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* Custom floating shimmer petals / starlight */
+@keyframes driftDown {
+  0% {
+    transform: translateY(-10vh) translateX(0px) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(105vh) translateX(28px) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+.animate-drift {
+  animation: driftDown linear infinite;
+}
+
+/* Smooth glass card styling */
+.glass-card {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(225, 29, 92, 0.12);
+  box-shadow: 0 10px 35px -15px rgba(136, 19, 62, 0.12);
+}
+
+html.dark .glass-card {
+  background: rgba(24, 16, 34, 0.76);
+  border: 1px solid rgba(244, 114, 182, 0.14);
+  box-shadow: 0 14px 40px -15px rgba(0, 0, 0, 0.55);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(225, 29, 92, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(225, 29, 92, 0.5);
+}
